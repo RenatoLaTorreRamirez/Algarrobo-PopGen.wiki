@@ -91,3 +91,19 @@ Calculate the average sequencing depth
 samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
 | awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
 ```
+Determine min and max depth for CallableLoci based on the average.
+```
+mindepth=""
+maxdepth=""
+reference="/path/to/reference"
+
+java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_merged_sorted.summary -format BED -I ${output_prefix}_merged_sorted.bam -o ${output_prefix}_merged_sorted.bed
+```
+Filter sites using CallableLoci output
+```
+zcat ${output_prefix}_0.05_LDpruned.beagle.gz | cut -f1 | sed 's/scf_/scf/' | sed 's/_/\t/' | sed '1d' | awk '{print $1 "\t" $2-1 "\t" $2}' | sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned.beagle.bed
+bedtools intersect -a ${output_prefix}_0.05_LDpruned.beagle.bed -b ${output_prefix}_merged_sorted.bed | awk '{print $1 "_" $3}' > ${output_prefix}_merged_sorted.callable
+gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_merged_sorted.callable ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
+gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
+```
