@@ -9,6 +9,7 @@ pcangsd -b ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle.gz -t $thre
 ## Site Frequency Spectrum
 ```
 zcat ${output_prefix}.beagle.gz \
+| sed '1d' \
 | cut -f1 \
 | sed 's/scf_/scf/' \
 | sed 's/_/\t/' \
