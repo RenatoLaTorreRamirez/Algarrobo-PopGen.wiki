@@ -4,7 +4,7 @@ threads=30
 
 pcangsd -b ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle.gz -t $threads -o ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt
 ```
-![2024-09-09_PCA](https://github.com/user-attachments/assets/c67900b4-c3ff-49f8-aabf-30c846c0fc4b)
+![2024-09-09_2_PCA](https://github.com/user-attachments/assets/09965e8b-b42b-4245-a6fe-0beb8f967ab4)
 
 ## Site Frequency Spectrum
 ```
