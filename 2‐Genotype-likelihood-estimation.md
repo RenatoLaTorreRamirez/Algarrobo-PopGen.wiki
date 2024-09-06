@@ -123,7 +123,7 @@ cat ${output_prefix}_0.05_LDpruned_Callable.beagle \
 | sed 's/_/\t/' \
 | awk '{print $1 "\t" $2-1 "\t" $2}' \
 | sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned_Callable.bed
-bedtools intersect -a ${output_prefix}_0.05_LDpruned_Callable.bed -b $repeat_bed \
+bedtools intersect -u -a ${output_prefix}_0.05_LDpruned_Callable.bed -b $repeat_bed \
 | awk '{print $1 "_" $3}' > ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in ${output_prefix}_0.05_LDpruned_Callable.beagle >> ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
