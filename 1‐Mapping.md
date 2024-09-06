@@ -35,16 +35,22 @@ paleomix bam_pipeline run --max-threads $threads1 --bwa-max-threads $threads2--a
 ### Get an overview of the alignment
 ```
 paleomix_output="/path/to/paleomix_output"
-cat $paleomix_output/*.summary | awk '$2 == "*" && $3 == "*"' > temp
+cat $paleomix_output/*.summary \
+| awk '$2 == "*" && $3 == "*"' > temp
 c=1
 while read sample; do
   if [ "$c" == 1 ]; then
     printf "Sample\t";
-    grep -w $sample temp | cut -f4 | tr '\n' '\t' | sed '$s/\t$/\n/';
+    grep -w $sample temp \
+    | cut -f4 | tr '\n' '\t' \
+    | sed '$s/\t$/\n/';
     let c=c+1;
   fi;
   printf "$sample\t";
-  grep -w $sample temp | cut -f5 | tr '\n' '\t' | sed '$s/\t$/\n/';
+  grep -w $sample temp \
+  | cut -f5 \
+  | tr '\n' '\t' \
+  | sed '$s/\t$/\n/';
 done < <(cut -f1 temp | sort | uniq) > Overview_$(basename $paleomix_output).tsv
 ```
 
