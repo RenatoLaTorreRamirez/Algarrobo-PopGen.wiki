@@ -101,9 +101,24 @@ java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -m
 ```
 Filter sites using CallableLoci output
 ```
-zcat ${output_prefix}_0.05_LDpruned.beagle.gz | cut -f1 | sed 's/scf_/scf/' | sed 's/_/\t/' | sed '1d' | awk '{print $1 "\t" $2-1 "\t" $2}' | sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned.beagle.bed
+zcat ${output_prefix}_0.05_LDpruned.beagle.gz \
+| cut -f1 \
+| sed 's/scf_/scf/' \
+| sed 's/_/\t/' \
+| sed '1d' \
+| awk '{print $1 "\t" $2-1 "\t" $2}' \
+| sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned.beagle.bed
 bedtools intersect -a ${output_prefix}_0.05_LDpruned.beagle.bed -b ${output_prefix}_merged_sorted.bed | awk '{print $1 "_" $3}' > ${output_prefix}_merged_sorted.callable
 gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_merged_sorted.callable ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
+```
+### Repetitive regions
+```
+repeat_bed="/path/to/repeats/bed"
+gzip -d ${output_prefix}_0.05_LDpruned_Callable.beagle.gz
+cat ${output_prefix}_0.05_LDpruned_Callable.beagle | cut -f1 | sed 's/scf_/scf/' | sed 's/_/\t/' | awk '{print $1 "\t" $2-1 "\t" $2}' | sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned_Callable.bed
+bedtools intersect -b ${output_prefix}_0.05_LDpruned_Callable.bed -a $repeat_bed | awk '{print $1 "_" $3}' > ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in ${output_prefix}_0.05_LDpruned_Callable.beagle >> ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
+gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 ```
