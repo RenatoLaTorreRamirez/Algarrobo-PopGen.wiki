@@ -1,7 +1,8 @@
 ## Genotype likelihood and SNP estimation
 ```
 full_path="/full/path/"
-find $paleomix_output/*.bam | sed 's(^("$full_path"(' > $(basename $paleomix_output).bamfilelist
+find $paleomix_output/*.bam \
+| sed 's(^("$full_path"(' > $(basename $paleomix_output).bamfilelist
 ```
 With this overview, remove samples with low mapping rate (9 from Pomac dataset).
 
@@ -11,7 +12,9 @@ threads=30
 reference="/path/to/reference"
 
 angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 3 -doPlink 2 -doPost 1 -doCounts 1 -nThreads $threads -out angsd_output1 -SNP_pval 1e-6 -doGeno -1 -doMaf 3 -minMapQ 30 -minQ 20 -minMaf 0.05 -geno_minDepth 2 - setMinDepthInd 2 -minInd 44 -remove_bads 1 -uniqueOnly 1 -postCutoff 0.95 -baq 1 -C 50 -ref $reference
-zcat angsd_output1.mafs.gz | cut -f6 | sed 1d > freq
+zcat angsd_output1.mafs.gz \
+| cut -f6 \
+| sed 1d > freq
 ngsRelate -g angsd_output1.glf.gz -n 87 -f freq -O newres
 ```
 Using a cutoff for coefficient of kinship of 0.125, for second-degree relationship, remove one of the samples in closely-related pairs (2 from Pomac dataset).
@@ -39,8 +42,13 @@ angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 2
 ## SNP filtering
 ### Minimum allele frequency
 ```
-zcat $output_prefix.mafs.gz | awk '$7 >= 0.05' | gzip > ${output_prefix}_0.05.mafs.gz
-zcat ${output_prefix}_0.05.mafs.gz | sed '1d' | cut -f1,2 | sed 's/\t/_/' > Sites_0.05.txt
+zcat $output_prefix.mafs.gz \
+| awk '$7 >= 0.05' \
+| gzip > ${output_prefix}_0.05.mafs.gz
+zcat ${output_prefix}_0.05.mafs.gz \
+| sed '1d' \
+| cut -f1,2 \
+| sed 's/\t/_/' > Sites_0.05.txt
 awk 'NR==FNR{SNPs[$1]=$1; next} $2 in SNPs' Sites_0.05.txt $output_prefix.tped >> ${output_prefix}_0.05.tped
 ```
 ### LD filter
@@ -50,8 +58,10 @@ for window in 50 100; do
   for step in 3 5; do
     for threshold in 0.5 0.3; do
       /data/vanessa/programs/plink1.9_64bit/plink -tfile ${output_prefix}_0.05 -indep-pairwise $window $step $threshold -allow-extra-chr -out LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold"
-      cat LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".log | grep "indep-pairwise" >> LD_filter_summary.txt
-      cat LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".log | grep "Pruning complete" >> LD_filter_summary.txt
+      cat LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".log \
+      | grep "indep-pairwise" >> LD_filter_summary.txt
+      cat LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".log \
+      | grep "Pruning complete" >> LD_filter_summary.txt
     done
   done
 done
@@ -62,9 +72,22 @@ window=""
 step=""
 threshold=""
 
-zcat $output_prefix.beagle.gz | head -n1 > ${output_prefix}_0.05_LDpruned.beagle
+zcat $output_prefix.beagle.gz \
+| head -n1 > ${output_prefix}_0.05_LDpruned.beagle
 gzip -d $output_prefix.beagle.gz
 awk 'NR=FNR{SNPs[$1]=$1; next} $1 in SNPs' LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".prune.in $output_prefix.beagle >> ${output_prefix}_0.05_LDpruned.beagle
 gzip ${output_prefix}_0.05_LDpruned.beagle
 ```
-
+### Callable Loci
+Merge all alignment files into one. If it takes long, take a subsample at random or 1 - 2 individuals (e.g. with the highest coverage)
+```
+samtools merge -b $(basename $paleomix_output).bamfilelist ${output_prefix}_merged.bam
+samtools sort -m 3G -@ $threads ${output_prefix}_merged.bam > ${output_prefix}_merged_sorted.bam
+samtools index -@ $threads ${output_prefix}_merged_sorted.bam ${output_prefix}_merged_sorted.bai
+rm ${output_prefix}_merged.bam &
+```
+Calculate the average sequencing depth
+```
+samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
+| awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
+```
