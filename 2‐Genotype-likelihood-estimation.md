@@ -117,8 +117,14 @@ gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
 ```
 repeat_bed="/path/to/repeats/bed"
 gzip -d ${output_prefix}_0.05_LDpruned_Callable.beagle.gz
-cat ${output_prefix}_0.05_LDpruned_Callable.beagle | cut -f1 | sed 's/scf_/scf/' | sed 's/_/\t/' | awk '{print $1 "\t" $2-1 "\t" $2}' | sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned_Callable.bed
-bedtools intersect -b ${output_prefix}_0.05_LDpruned_Callable.bed -a $repeat_bed | awk '{print $1 "_" $3}' > ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in
+cat ${output_prefix}_0.05_LDpruned_Callable.beagle \
+| cut -f1 \
+| sed 's/scf_/scf/' \
+| sed 's/_/\t/' \
+| awk '{print $1 "\t" $2-1 "\t" $2}' \
+| sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned_Callable.bed
+bedtools intersect -b ${output_prefix}_0.05_LDpruned_Callable.bed -a $repeat_bed \
+| awk '{print $1 "_" $3}' > ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in ${output_prefix}_0.05_LDpruned_Callable.beagle >> ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 ```
