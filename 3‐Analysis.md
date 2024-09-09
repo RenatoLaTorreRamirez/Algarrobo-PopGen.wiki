@@ -2,9 +2,13 @@
 ```
 threads=30
 
+pcangsd -b ${output_prefix}_0.05_LDpruned_Callable.beagle.gz -t $threads -o ${output_prefix}_0.05_LDpruned_Callable
 pcangsd -b ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle.gz -t $threads -o ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt
 ```
-![2024-09-09_2_PCA](https://github.com/user-attachments/assets/09965e8b-b42b-4245-a6fe-0beb8f967ab4)
+![2024-09-10_PCA_Variance](https://github.com/user-attachments/assets/a2d69ee4-6307-4825-a66e-839294cf84c2)
+Plot in R using first three axes.
+![2024-09-10_PCA_PC1vPC2](https://github.com/user-attachments/assets/5d3f4501-85c9-42ae-88fa-fe41c2219f70)
+![2024-09-10_PCA_PC2vPC3](https://github.com/user-attachments/assets/806a1ad8-5e89-40e6-98b5-fc18caa7e653)
 
 ## Site Frequency Spectrum
 ### SNP filtering for SFS
