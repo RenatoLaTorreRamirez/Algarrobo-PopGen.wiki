@@ -42,7 +42,7 @@ angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 2
 **baq** = perform baq computation  
 **C** = adjust mapQ for excessive mismatches
 ## SNP filtering for PCA
-Number of sites: 10,325,134
+**Number of sites: 10,325,134**
 ### Minimum allele frequency (0.05)
 ```
 zcat $output_prefix.mafs.gz \
@@ -54,7 +54,7 @@ zcat ${output_prefix}_0.05.mafs.gz \
 | sed 's/\t/_/' > Sites_0.05.txt
 awk 'NR==FNR{SNPs[$1]=$1; next} $2 in SNPs' Sites_0.05.txt $output_prefix.tped >> ${output_prefix}_0.05.tped
 ```
-Number of sites remaining: 3,303,296
+**Number of sites remaining:** 3,303,296
 ### LD filter
 ```
 mkdir LD_filter_MAF0.05
@@ -93,7 +93,7 @@ gzip -d $output_prefix.beagle.gz
 awk 'NR=FNR{SNPs[$1]=$1; next} $1 in SNPs' LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".prune.in $output_prefix.beagle >> ${output_prefix}_0.05_LDpruned.beagle
 gzip ${output_prefix}_0.05_LDpruned.beagle
 ```
-Number of sites remaining: 879,332
+**Number of sites remaining:** 879,332
 ### Callable Loci
 Merge all alignment files into one. If it takes long, take a subsample at random or 1 - 2 individuals (e.g. with the highest coverage)
 ```
@@ -107,7 +107,7 @@ Calculate the average sequencing depth.
 samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
 | awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
 ```
-X=11.725  
+Average X=11.725  
 Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24).
 ```
 mindepth=""
@@ -130,7 +130,7 @@ gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_callable.in ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
 ```
-Number of sites remaining: 823,311
+**Number of sites remaining:** 823,311
 ### Repetitive regions
 ```
 repeat_bed="/path/to/repeats/bed"
@@ -146,4 +146,4 @@ bedtools intersect -v -a ${output_prefix}_0.05_LDpruned_Callable.bed -b $repeat_
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in ${output_prefix}_0.05_LDpruned_Callable.beagle >> ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 ```
-Number of sites remaining: 295,656
+**Number of sites remaining:** 295,656
