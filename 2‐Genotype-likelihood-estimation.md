@@ -42,7 +42,7 @@ angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 2
 **baq** = perform baq computation  
 **C** = adjust mapQ for excessive mismatches
 ## SNP filtering for PCA
-**Number of sites: 10,325,134**
+**Number of sites:** 10,325,134
 ### Minimum allele frequency (0.05)
 ```
 zcat $output_prefix.mafs.gz \
