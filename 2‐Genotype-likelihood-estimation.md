@@ -80,6 +80,7 @@ done
 |100|3|0.3|2,821,782|481,514|
 |100|5|0.5|2,531,568|771,728|
 |100|5|0.3|2,823,432|479,864|
+
 Choose a right combination based on the number of variants removed (in this case, w=50, s=3, t=0.5).
 ```
 window=""
