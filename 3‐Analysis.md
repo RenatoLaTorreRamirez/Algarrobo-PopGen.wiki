@@ -42,13 +42,4 @@ cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
 angsd sites index ${output_prefix}_Callable_RepeatFilt.sites
 realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt.sfs
 ```
-Plot in R
-```
-s <- scan('${output_prefix}.sfs')
-s <- s[-c(1,length(s))]
-s <- s/sum(s)
-pdf("${output_prefix}_SFS-plot.pdf")
-barplot(s,names=1:length(s), main = "SFS")
-dev.off()
-```
 ![2024-09-09_SFS](https://github.com/user-attachments/assets/cf2edbe3-8ff5-41b2-bfb9-5003887bc2b5)
