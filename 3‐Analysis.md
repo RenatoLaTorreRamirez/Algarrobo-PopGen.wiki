@@ -8,7 +8,7 @@ pcangsd -b ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle.gz -t $thre
 
 ## Site Frequency Spectrum
 ### SNP filtering for SFS
-**Number of sites remaining:** 823,311
+**Number of sites remaining:** 10,325,134
 #### Callable Loci
 ```
 gzip -d ${output_prefix}.beagle.gz
