@@ -41,8 +41,9 @@ angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 2
 **postCutoff** = retain genotypes if their posterior prob is above 0.95  
 **baq** = perform baq computation  
 **C** = adjust mapQ for excessive mismatches
-## SNP filtering
-### Minimum allele frequency
+## SNP filtering for PCA
+Number of sites: 10,325,134
+### Minimum allele frequency (0.05)
 ```
 zcat $output_prefix.mafs.gz \
 | awk '$7 >= 0.05' \
@@ -53,6 +54,7 @@ zcat ${output_prefix}_0.05.mafs.gz \
 | sed 's/\t/_/' > Sites_0.05.txt
 awk 'NR==FNR{SNPs[$1]=$1; next} $2 in SNPs' Sites_0.05.txt $output_prefix.tped >> ${output_prefix}_0.05.tped
 ```
+Number of sites remaining: 3,303,296
 ### LD filter
 ```
 mkdir LD_filter_MAF0.05
@@ -68,7 +70,17 @@ for window in 50 100; do
   done
 done
 ```
-Choose a right combination based on the number of variants removed.
+| Window size | Step size | Threshold | Variants removed | Variants left |
+|-------------|-----------|-----------|------------------|---------------|
+|50|3|0.5|2,423,965|879,331|
+|50|3|0.3|2,716,441|586,855|
+|50|5|0.5|2,422,205|881,091|
+|50|5|0.3|2,715,338|587,958|
+|100|3|0.5|2,530,481|772,815|
+|100|3|0.3|2,821,782|481,514|
+|100|5|0.5|2,531,568|771,728|
+|100|5|0.3|2,823,432|479,864|
+Choose a right combination based on the number of variants removed (in this case, w=50, s=3, t=0.5).
 ```
 window=""
 step=""
@@ -80,6 +92,7 @@ gzip -d $output_prefix.beagle.gz
 awk 'NR=FNR{SNPs[$1]=$1; next} $1 in SNPs' LD_filter_MAF0.05/${output_prefix}_filt_"$window"_"$step"_"$threshold".prune.in $output_prefix.beagle >> ${output_prefix}_0.05_LDpruned.beagle
 gzip ${output_prefix}_0.05_LDpruned.beagle
 ```
+Number of sites remaining: 879,332
 ### Callable Loci
 Merge all alignment files into one. If it takes long, take a subsample at random or 1 - 2 individuals (e.g. with the highest coverage)
 ```
@@ -88,12 +101,13 @@ samtools sort -m 3G -@ $threads ${output_prefix}_merged.bam > ${output_prefix}_m
 samtools index -@ $threads ${output_prefix}_merged_sorted.bam ${output_prefix}_merged_sorted.bai
 rm ${output_prefix}_merged.bam &
 ```
-Calculate the average sequencing depth
+Calculate the average sequencing depth.
 ```
 samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
 | awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
 ```
-Determine min and max depth for CallableLoci based on the average.
+X=11.725  
+Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24).
 ```
 mindepth=""
 maxdepth=""
@@ -101,7 +115,7 @@ reference="/path/to/reference"
 
 java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_merged_sorted.summary -format BED -I ${output_prefix}_merged_sorted.bam -o ${output_prefix}_merged_sorted.bed
 ```
-Filter sites using CallableLoci output
+Filter sites using CallableLoci output.
 ```
 zcat ${output_prefix}_0.05_LDpruned.beagle.gz \
 | cut -f1 \
@@ -115,6 +129,7 @@ gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_callable.in ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
 ```
+Number of sites remaining: 823,311
 ### Repetitive regions
 ```
 repeat_bed="/path/to/repeats/bed"
@@ -130,3 +145,4 @@ bedtools intersect -v -a ${output_prefix}_0.05_LDpruned_Callable.bed -b $repeat_
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.in ${output_prefix}_0.05_LDpruned_Callable.beagle >> ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 ```
+Number of sites remaining: 295,656
