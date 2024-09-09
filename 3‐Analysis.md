@@ -42,4 +42,5 @@ cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
 angsd sites index ${output_prefix}_Callable_RepeatFilt.sites
 realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt.sfs
 ```
-![2024-09-09_SFS](https://github.com/user-attachments/assets/cf2edbe3-8ff5-41b2-bfb9-5003887bc2b5)
+![2024-09-09_Filters_SFS](https://github.com/user-attachments/assets/767b3a4f-a769-4679-9e4d-d5f5d4a57ecd)
+
