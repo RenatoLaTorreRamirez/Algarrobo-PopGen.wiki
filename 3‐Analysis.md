@@ -10,6 +10,8 @@ Plot in R using first three axes.
 ![2024-09-10_PCA_PC1vPC2](https://github.com/user-attachments/assets/5d3f4501-85c9-42ae-88fa-fe41c2219f70)
 ![2024-09-10_PCA_PC2vPC3](https://github.com/user-attachments/assets/806a1ad8-5e89-40e6-98b5-fc18caa7e653)
 
+![2024-09-10_PCA_Map](https://github.com/user-attachments/assets/ef444075-a70d-48cd-99c6-a49485d7a2c7)
+
 ## Site Frequency Spectrum
 ### SNP filtering for SFS
 **Number of sites remaining:** 10,325,134
