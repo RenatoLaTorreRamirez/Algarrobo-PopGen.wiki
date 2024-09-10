@@ -70,11 +70,9 @@ thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx -win
 ```
 ![2024-09-10_SFS_statistics_Windows](https://github.com/user-attachments/assets/e9d41ecc-47e5-42e5-b812-4324679b54d4)
 
-![2024-09-10_SFS_statistics_WindowsChr1-2](https://github.com/user-attachments/assets/43ba68da-cd27-46a9-bd55-9d5df6d1d420)
-![2024-09-10_SFS_statistics_WindowsChr3-4](https://github.com/user-attachments/assets/f64880d8-509c-47de-94ea-3ce
-![2024-09-10_SFS_statistics_WindowsChr5-6](https://github.com/user-attachments/assets/f5f1ce21-fcb2-488a-b33d-2a5f9e1e664d)
-70208e1cb)
-![2024-09-10_SFS_statistics_WindowsChr7-8](https://github.com/user-attachments/assets/ee00eb51-
-![2024-09-10_SFS_statistics_WindowsChr9-11](https://github.com/user-attachments/assets/965482bb-ee4e-48d8-b4a1-7c7fd6f3450c)
-349f-41ce-960f-e7d1cfd78fb3)
-![2024-09-10_SFS_statistics_WindowsChr12-14](https://github.com/user-attachments/assets/b3825671-9674-44f6-9534-95bc774c9d8d)
+![2024-09-10_SFS_statistics_WindowsChr1-2](https://github.com/user-attachments/assets/70703838-b71b-4e96-b882-90798d5a1be1)
+![2024-09-10_SFS_statistics_WindowsChr3-4](https://github.com/user-attachments/assets/437d84e0-4d6c-40a9-be4b-31f3bf8b2712)
+![2024-09-10_SFS_statistics_WindowsChr5-6](https://github.com/user-attachments/assets/5b4d49c5-9794-4dd2-8390-d5beea24f537)
+![2024-09-10_SFS_statistics_WindowsChr7-8](https://github.com/user-attachments/assets/b61a96b8-68bb-451d-9c30-b25f99080333)
+![2024-09-10_SFS_statistics_WindowsChr9-11](https://github.com/user-attachments/assets/fd68db9c-2467-4f88-b15a-3b0b6d7d5bd7)
+![2024-09-10_SFS_statistics_WindowsChr12-14](https://github.com/user-attachments/assets/51516ace-24eb-4bfe-ae02-d6260bdedae4)
