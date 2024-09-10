@@ -53,8 +53,18 @@ realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sit
 ### Genome-wide and windowed statistics
 ```
 realSFS saf2theta ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -outname ${output_prefix}_Callable_RepeatFilt_saf2theta -sfs ${output_prefix}_Callable_RepeatFilt.sfs -fold 1 -P $threads -seed 1
-thetaStat print ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx > ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.print # Statistics by site
-thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx # Statistics by segment
+```
+#### Statistics by site (no use for this yet)
+```
+thetaStat print ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx > ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.print
+```
+#### Statistics by segments
+```
+thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx
+```
+
+#### Statistics by windows within segments
+```
 thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx -win 100000 -step 10000 -outnames ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx.w100k_s10k # Statistics by window
 ```
 
