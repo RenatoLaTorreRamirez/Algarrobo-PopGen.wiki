@@ -76,3 +76,6 @@ thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx -win
 ![2024-09-10_SFS_statistics_WindowsChr7-8](https://github.com/user-attachments/assets/b61a96b8-68bb-451d-9c30-b25f99080333)
 ![2024-09-10_SFS_statistics_WindowsChr9-11](https://github.com/user-attachments/assets/fd68db9c-2467-4f88-b15a-3b0b6d7d5bd7)
 ![2024-09-10_SFS_statistics_WindowsChr12-14](https://github.com/user-attachments/assets/51516ace-24eb-4bfe-ae02-d6260bdedae4)
+
+Compare these results with the genome of N. pallida
+![Figure 2](https://github.com/user-attachments/assets/0070d6f8-c584-4cf9-8170-39553fb81d4e)
