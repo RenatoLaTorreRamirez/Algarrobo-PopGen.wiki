@@ -53,4 +53,5 @@ while read sample; do
   | sed '$s/\t$/\n/';
 done < <(cut -f1 temp | sort | uniq) > Overview_$(basename $paleomix_output).tsv
 ```
+![2024-09-11_MappingOverview](https://github.com/user-attachments/assets/715d5bf7-9d99-4ebc-8712-dbddf038fef8)
 
