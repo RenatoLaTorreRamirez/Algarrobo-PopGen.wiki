@@ -19,7 +19,7 @@ ngsRelate -g angsd_output1.glf.gz -n 87 -f freq -O newres
 ```
 Using a cutoff for coefficient of kinship of 0.125, for second-degree relationship, remove one of the samples in closely-related pairs (1 from Pomac dataset).
 
-![2024-09-10_ngsrelate](https://github.com/user-attachments/assets/aebc432a-3103-4b33-9b0d-fc526f27572a)
+![2024-09-11_NGSrelate](https://github.com/user-attachments/assets/3c68f892-0f16-4ad5-abd8-90cbf5d5614d)
 
 ## Genotype likelihood and SNP estimation
 ```
