@@ -42,8 +42,8 @@ awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatlFil
 **Number of sites remaining:** 3,403,082
 #### HWE deviating sites
 ```
-/data/vanessa/programs/plink1.9_64bit/plink -tfile ${output_prefix} --hardy --allow-extra-chr -out ${output_prefix}
-awk '$9 < 0.05' ${output_prefix}.hwe \
+/data/vanessa/programs/plink1.9_64bit/plink -tfile ${output_prefix} --hardy --allow-extra-chr -out ${output_prefix}_hwe
+awk '$9 < 0.05' ${output_prefix}_hwe.hwe \
 | tr -s ' ' \
 | sed 's/^ //' \
 | cut -d' ' -f2 \
@@ -63,20 +63,27 @@ awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatFilt
 **Number of sites remaining:** 3,333,163
 #### Likely monomorphic sites
 ```
-zcat ../2024-06-29_Algarrobo_genolike.mafs.gz | awk '$9 > 0.01' | sed '1d' | awk '{print $1 "\t" $2-1 "\t" $
-2}' > 2024-06-29_Algarrobo_genolike_SNP_pKEMgt1e-2.bed
-cut -f1 ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.beagle | sed 's/scf_/scf/' | sed 's/_/\t/' | sed 's/scf/scf_/' | awk '{print $1 "\t" $2-1 "\t" $2}' > 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.bed
-bedtools intersect -v -a 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.bed -b 2024-06-29_Algarrobo_genolike_SNP_pKEMgt1e-2.bed | awk '{print $1 "_" $3}' > 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.in
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.in ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.beagle >> ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.beagle
+zcat ${output_prefix}.mafs.gz \
+| awk '$9 > 0.01' \
+| sed '1d' \
+| awk '{print $1 "\t" $2-1 "\t" $2}' > ${output_prefix}_SNP_pKEMgt1e-2.bed
+cut -f1 ${output_prefix}_Callable_RepeatFilt_HWE.beagle \
+| sed 's/scf_/scf/' \
+| sed 's/_/\t/' \
+| sed 's/scf/scf_/' \
+| awk '{print $1 "\t" $2-1 "\t" $2}' > ${output_prefix}_Callable_RepeatFilt_HWE.bed
+bedtools intersect -v -a ${output_prefix}_Callable_RepeatFilt_HWE.bed -b ${output_prefix}_SNP_pKEMgt1e-2.bed \
+| awk '{print $1 "_" $3}' > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.in
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.in .${output_prefix}_Callable_RepeatFilt_HWE.beagle >> ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.beagle
 ```
 **Number of sites remaining:** 2,694,337
 ```
-cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
+cut -f1 ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.beagle \
 | sed 's/scf_/scf/' \
 | sed 's/_/\t/' \
-| sed 's/scf/scf_/' > ${output_prefix}_Callable_RepeatFilt.sites
-angsd sites index ${output_prefix}_Callable_RepeatFilt.sites
-realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt.sfs
+| sed 's/scf/scf_/' > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites
+angsd sites index ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites
+realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sfs
 ```
 ![2024-09-09_Filters2_SFS](https://github.com/user-attachments/assets/a4d3782b-538f-43a1-b8f4-d986a724ca6b)
 
