@@ -40,6 +40,12 @@ bedtools intersect -v -a ${output_prefix}_Callable.bed -b All_repeats.bed \
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatlFilt.in ${output_prefix}_Callable.beagle >> ${output_prefix}_Callable_RepeatFilt.beagle
 ```
 **Number of sites remaining:** 3,403,082
+#### HWE deviating sites
+```
+zcat ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt.beagle.gz | cut -f1 | sed 's/scf_/scf/' | sed 's/_/\t/' | sed 's/scf/scf_/' | awk '{print $1 "\t" $2-1 "\t" $2}' > 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt.bed
+
+```
+
 ```
 cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
 | sed 's/scf_/scf/' \
