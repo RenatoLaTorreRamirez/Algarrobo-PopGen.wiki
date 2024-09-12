@@ -61,6 +61,15 @@ bedtools intersect -v -a ${output_prefix}_Callable_RepeatFilt.bed -b HWE_deviati
 awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatFilt_HWE.in ${output_prefix}_Callable_RepeatFilt.beagle >> ${output_prefix}_Callable_RepeatFilt_HWE.beagle
 ```
 **Number of sites remaining:** 3,333,163
+#### Likely monomorphic sites
+```
+zcat ../2024-06-29_Algarrobo_genolike.mafs.gz | awk '$9 > 0.01' | sed '1d' | awk '{print $1 "\t" $2-1 "\t" $
+2}' > 2024-06-29_Algarrobo_genolike_SNP_pKEMgt1e-2.bed
+cut -f1 ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.beagle | sed 's/scf_/scf/' | sed 's/_/\t/' | sed 's/scf/scf_/' | awk '{print $1 "\t" $2-1 "\t" $2}' > 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.bed
+bedtools intersect -v -a 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.bed -b 2024-06-29_Algarrobo_genolike_SNP_pKEMgt1e-2.bed | awk '{print $1 "_" $3}' > 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.in
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' 2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.in ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE.beagle >> ../2024-09-09_Algarrobo_genolike_Callable_RepeatFilt_HWE_pkEM.beagle
+```
+**Number of sites remaining:** 2,694,337
 ```
 cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
 | sed 's/scf_/scf/' \
