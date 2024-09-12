@@ -69,7 +69,7 @@ cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
 angsd sites index ${output_prefix}_Callable_RepeatFilt.sites
 realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt.sfs
 ```
-![2024-09-09_Filters_SFS](https://github.com/user-attachments/assets/767b3a4f-a769-4679-9e4d-d5f5d4a57ecd)
+![2024-09-09_Filters_SFS](https://github.com/user-attachments/assets/9d725657-1e0a-467f-900f-50ac34a0e7a1)
 
 ### Genome-wide and windowed statistics
 ```
