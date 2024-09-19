@@ -22,10 +22,51 @@ Using a cutoff for coefficient of kinship of 0.125, for second-degree relationsh
 ![2024-09-11_NGSrelate](https://github.com/user-attachments/assets/3c68f892-0f16-4ad5-abd8-90cbf5d5614d)
 
 ## Genotype likelihood and SNP estimation
+### Callable Loci
+Merge all alignment files into one. If it takes long, take a subsample at random or 1 - 2 individuals (e.g. with the highest coverage)
+```
+samtools merge -b $(basename $paleomix_output).bamfilelist ${output_prefix}_merged.bam
+samtools sort -m 3G -@ $threads ${output_prefix}_merged.bam > ${output_prefix}_merged_sorted.bam
+samtools index -@ $threads ${output_prefix}_merged_sorted.bam ${output_prefix}_merged_sorted.bai
+rm ${output_prefix}_merged.bam &
+```
+Calculate the average sequencing depth.
+```
+samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
+| awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
+```
+Average X=11.725  
+Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24).
+```
+mindepth=""
+maxdepth=""
+reference="/path/to/reference"
+
+java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_merged_sorted.summary -format BED -I ${output_prefix}_merged_sorted.bam -o ${output_prefix}_merged_sorted.bed
+grep -Pv "\tCALLABLE" ${output_prefix}_merged_sorted.bed | grep -v "scf" > ${output_prefix}_nocallable_Chrs.bed
+```
+### Select sites for angsd run
+```
+grep -P "\tconfig\t" $gff_file | sortBed | gff2bed | cut -f1,3 | grep -P "^Chr" > Genome_Chrs.genome
+cut -f1 Genome_Chrs.txt > Genome_Chrs.txt
+cut -f1-3 All_Repeat.bed | cat - ${output_prefix}_nocallable.bed | sortBed | bedtools complement -i - -g Genome_Chrs.txt | awk '{print $1"\t"$2+1"\t"$3}' > filter_file.txt
+angsd sites index filter_file.txt
+```
+Angsd run
 ```
 output_prefix=""
 
-angsd -b $(basename $paleomix_output).bamfilelist -GL 2 -doMajorMinor 1 -doGlf 2 -doPlink 2 -doPost 1 -doCounts 1 -nThreads $threads -out $output_prefix -SNP_pval 1e-6 -doGeno 20 -doSaf 1 -doMaf 3 -minMapQ 30 -minQ 20 -geno_minDepth 2 -setMinDepthInd 2 -minInd 42 -remove_bads 1 -uniqueOnly 1 -postCutoff 0.95 -baq 1 -C 50 -ref $reference -anc $reference
+angsd -b $(basename $paleomix_output).bamfilelist \
+ -GL 2 -doMajorMinor 1 -doGlf 2 \
+ -doPlink 2 -doPost 1 -doCounts 1  \
+ -SNP_pval 1e-6 -doGeno 20 -doMaf 3 \
+ -minMaf 0.01 -minMapQ 30 -minQ 20 \
+ -geno_minDepth 2 -setMinDepthInd 2 -minInd 42 \
+ -remove_bads 1 -uniqueOnly 1 -postCutoff 0.95 \
+ -doBcf 1 -baq 1 -C 50 \
+ -nThreads $threads -ref $reference -anc $reference \
+ -rf Chrs.txt -sites filter_file.txt \
+ -out $output_prefix
 ```
 **minInd** = half of the total, if below the value sites are not considered (after depth filter)  
 **GL** = genotype likelihood method, 2 is GATK  
@@ -94,43 +135,7 @@ awk 'NR=FNR{SNPs[$1]=$1; next} $1 in SNPs' LD_filter_MAF0.05/${output_prefix}_fi
 gzip ${output_prefix}_0.05_LDpruned.beagle
 ```
 **Number of sites remaining:** 879,332
-### Callable Loci
-Merge all alignment files into one. If it takes long, take a subsample at random or 1 - 2 individuals (e.g. with the highest coverage)
-```
-samtools merge -b $(basename $paleomix_output).bamfilelist ${output_prefix}_merged.bam
-samtools sort -m 3G -@ $threads ${output_prefix}_merged.bam > ${output_prefix}_merged_sorted.bam
-samtools index -@ $threads ${output_prefix}_merged_sorted.bam ${output_prefix}_merged_sorted.bai
-rm ${output_prefix}_merged.bam &
-```
-Calculate the average sequencing depth.
-```
-samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
-| awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
-```
-Average X=11.725  
-Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24).
-```
-mindepth=""
-maxdepth=""
-reference="/path/to/reference"
 
-java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_merged_sorted.summary -format BED -I ${output_prefix}_merged_sorted.bam -o ${output_prefix}_merged_sorted.bed
-```
-Filter sites using CallableLoci output.
-```
-zcat ${output_prefix}_0.05_LDpruned.beagle.gz \
-| cut -f1 \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed '1d' \
-| awk '{print $1 "\t" $2-1 "\t" $2}' \
-| sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned.beagle.bed
-bedtools intersect -a ${output_prefix}_0.05_LDpruned.beagle.bed -b ${output_prefix}_merged_sorted_callable.bed | awk '{print $1 "_" $3}' > ${output_prefix}_callable.in
-gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_callable.in ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
-gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
-```
-**Number of sites remaining:** 823,311
 ### Repetitive regions
 ```
 repeat_bed="/path/to/repeats/bed"
@@ -147,3 +152,26 @@ awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_0.05_LDpruned_Calla
 gzip ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle
 ```
 **Number of sites remaining:** 295,656
+
+
+
+
+
+
+
+
+Filter sites using CallableLoci output.
+```
+zcat ${output_prefix}_0.05_LDpruned.beagle.gz \
+| cut -f1 \
+| sed 's/scf_/scf/' \
+| sed 's/_/\t/' \
+| sed '1d' \
+| awk '{print $1 "\t" $2-1 "\t" $2}' \
+| sed 's/scf/scf_/' > ${output_prefix}_0.05_LDpruned.beagle.bed
+bedtools intersect -a ${output_prefix}_0.05_LDpruned.beagle.bed -b ${output_prefix}_merged_sorted_callable.bed | awk '{print $1 "_" $3}' > ${output_prefix}_callable.in
+gzip -d ${output_prefix}_0.05_LDpruned.beagle.gz
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_callable.in ${output_prefix}_0.05_LDpruned.beagle >> ${output_prefix}_0.05_LDpruned_Callable.beagle
+gzip ${output_prefix}_0.05_LDpruned_Callable.beagle
+```
+**Number of sites remaining:** 823,311
