@@ -1,9 +1,49 @@
 ## Principal Component Analysis
+### Remove sites in LD
+**Number of sites:** 2,063,010
+```
+mkdir 03-LD_filter
+for window in 50 100; do
+  for step in 3 5; do
+    for threshold in 0.5 0.3; do
+      /data/vanessa/programs/plink1.9_64bit/plink -tfile ${output_prefix} -indep-pairwise $window $step $threshold -allow-extra-chr -out 03-LD_filter/${output_prefix}_filt_"$window"_"$step"_"$threshold"
+      cat 03-LD_filter/${output_prefix}_filt_"$window"_"$step"_"$threshold".log \
+      | grep "indep-pairwise" >> LD_filter_summary.txt
+      cat 03-LD_filter/${output_prefix}_filt_"$window"_"$step"_"$threshold".log \
+      | grep "Pruning complete" >> LD_filter_summary.txt
+    done
+  done
+done
+```
+| Window size | Step size | Threshold | Variants removed | Variants left |
+|-------------|-----------|-----------|------------------|---------------|
+|50|3|0.5|1,222,850|840,159|
+|50|3|0.3|1,451,245|611,764|
+|50|5|0.5|1,220,514|842,495|
+|50|5|0.3|1,448,456|614,553|
+|100|3|0.5|1,326,349|736,660|
+|100|3|0.3|1,581,804|481,205|
+|100|5|0.5|1,326,008|737,001|
+|100|5|0.3|1,581,640|481,369|
+
+Choose a right combination based on the number of variants removed (in this case, w=50, s=3, t=0.5).
+```
+window=50
+step=3
+threshold=0.5
+
+gzip -d $output_prefix.beagle.gz
+head -n1 $output_prefix.beagle.gz > ${output_prefix}_LDpruned.beagle
+awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' 03-LD_filter/${output_prefix}_filt_"$window"_"$step"_"$threshold".prune.in $output_prefix.beagle >> ${output_prefix}_LDpruned.beagle
+gzip *.beagle
+```
+**Number of sites remaining:** 840,159
+
+### Run PCAngsd
 ```
 threads=30
 
-pcangsd -b ${output_prefix}_0.05_LDpruned_Callable.beagle.gz -t $threads -o ${output_prefix}_0.05_LDpruned_Callable
-pcangsd -b ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt.beagle.gz -t $threads -o ${output_prefix}_0.05_LDpruned_Callable_RepeatFilt
+pcangsd -b ${output_prefix}_LDpruned.beagle.gz -t $threads -o ${output_prefix}_LDpruned
 ```
 ![2024-09-10_PCA_Variance](https://github.com/user-attachments/assets/a2d69ee4-6307-4825-a66e-839294cf84c2)
 Plot in R using first three axes.
