@@ -61,7 +61,7 @@ cut -f1-3 All_Repeat.bed \
 | awk '{print $1"\t"$2+1"\t"$3}' > filter_file.txt
 angsd sites index filter_file.txt
 ```
-Angsd run
+### Angsd run
 ```
 output_prefix=""
 
