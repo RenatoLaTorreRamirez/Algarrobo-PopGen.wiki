@@ -51,9 +51,9 @@ tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
 
 
 ## Software
-*Gatk:* v4.3.0.0  
-*HTSJDK:* 3.0.1  
-*Picard:* 2.27.5  
-*bcftools:* 1.21  
-*VCFtools:* 0.1.17
-*tabix:* 1.21
+**Gatk:** v4.3.0.0  
+**HTSJDK:** 3.0.1  
+**Picard:** 2.27.5  
+**bcftools:** 1.21  
+**VCFtools:** 0.1.17
+**tabix:** 1.21
