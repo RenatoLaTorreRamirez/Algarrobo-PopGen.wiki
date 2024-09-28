@@ -57,68 +57,6 @@ Plot in R using first three axes.
 ## Site Frequency Spectrum
 ### Angsd run for SFS
 **Number of sites:** 10,325,134
-#### Callable Loci
-```
-gzip -d ${output_prefix}.beagle.gz
-sed '1d' ${output_prefix}.beagle \
-| cut -f1 \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' \
-| awk '{print $1 "\t" $2-1 "\t" $2}'> ${output_prefix}.bed
-bedtools intersect -a ${output_prefix}.bed -b ${output_prefix}_merged_sorted_callable.bed | awk '{print $1 "_" $3}' > ${output_prefix}_full_callable.in
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_full_callable.in ${output_prefix}.beagle >> ${output_prefix}_Callable.beagle
-```
-**Number of sites remaining:** 9,868,800
-#### Repetitive regions
-```
-cut -f1 ${output_prefix}_Callable.beagle \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' \
-| awk '{print $1 "\t" $2-1 "\t" $2}'> ${output_prefix}_Callable.bed
-bedtools intersect -v -a ${output_prefix}_Callable.bed -b All_repeats.bed \
-| awk '{print $1 "_" $3}' > ${output_prefix}_Callable_RepeatFilt.in 
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatlFilt.in ${output_prefix}_Callable.beagle >> ${output_prefix}_Callable_RepeatFilt.beagle
-```
-**Number of sites remaining:** 3,403,082
-#### HWE deviating sites
-```
-/data/vanessa/programs/plink1.9_64bit/plink -tfile ${output_prefix} --hardy --allow-extra-chr -out ${output_prefix}_hwe
-awk '$9 < 0.05' ${output_prefix}_hwe.hwe \
-| tr -s ' ' \
-| sed 's/^ //' \
-| cut -d' ' -f2 \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' \
-| awk '{print $1 "\t" $2-1 "\t" $2}' > HWE_deviating.bed
-cut -f1 ${output_prefix}_Callable_RepeatFilt.beagle \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' \
-| awk '{print $1 "\t" $2-1 "\t" $2}' > ${output_prefix}_Callable_RepeatFilt.bed
-bedtools intersect -v -a ${output_prefix}_Callable_RepeatFilt.bed -b HWE_deviating.bed \
-| awk '{print $1 "_" $3}' > ${output_prefix}_Callable_RepeatFilt_HWE.in
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatFilt_HWE.in ${output_prefix}_Callable_RepeatFilt.beagle >> ${output_prefix}_Callable_RepeatFilt_HWE.beagle
-```
-**Number of sites remaining:** 3,333,163
-#### Likely monomorphic sites
-```
-zcat ${output_prefix}.mafs.gz \
-| awk '$9 > 0.01' \
-| sed '1d' \
-| awk '{print $1 "\t" $2-1 "\t" $2}' > ${output_prefix}_SNP_pKEMgt1e-2.bed
-cut -f1 ${output_prefix}_Callable_RepeatFilt_HWE.beagle \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' \
-| awk '{print $1 "\t" $2-1 "\t" $2}' > ${output_prefix}_Callable_RepeatFilt_HWE.bed
-bedtools intersect -v -a ${output_prefix}_Callable_RepeatFilt_HWE.bed -b ${output_prefix}_SNP_pKEMgt1e-2.bed \
-| awk '{print $1 "_" $3}' > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.in
-awk 'NR==FNR{SNPs[$1]=$1; next} $1 in SNPs' ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.in .${output_prefix}_Callable_RepeatFilt_HWE.beagle >> ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.beagle
-```
-**Number of sites remaining:** 2,694,337
 ```
 cut -f1 ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.beagle \
 | sed 's/scf_/scf/' \
