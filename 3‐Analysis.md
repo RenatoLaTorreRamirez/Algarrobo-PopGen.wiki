@@ -45,7 +45,8 @@ threads=30
 
 pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threads --out ${output_prefix}_LDpruned
 ```
-<alt="2024-09-27_PCAVariance" src="https://github.com/user-attachments/assets/626a1281-b3d0-4d53-886c-80235a5894bb">
+<img alt="2024-09-10_PCAVariance" src="https://github.com/user-attachments/assets/793d0c7c-acc0-420a-a06a-907e68db5189">
+
 
 Plot in R using first three axes.
 
