@@ -44,11 +44,15 @@ gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf
  -filter "MQRankSum < -12.5" --filter-name "MQRankSum-12.5"
  -filter "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8"
  -O ${output_vcf%vcf}snps_filtered.vcf.gz
-vcftools --gzvcf ${output_vcf%vcf}snps_filtered.vcf.gz --remove-filtered-all --recode --out ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
-tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
+vcftools --gzvcf ${output_vcf%vcf}snps_filtered.vcf.gz --remove-filtered-all --recode --out ${output_vcf%vcf}snps_filtered_PASS_only
+# Filter by minDP and minGQ
+vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only.recode.vcf --minDP 4 --minGQ 30 --recode --recode-INFO-all --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30
+tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf
 ```
-#### Index resulting vcf
-
+#### Identify missing individuals
+```
+vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf --missing-indv --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30
+```
 
 ## Software
 **Gatk:** v4.3.0.0  
