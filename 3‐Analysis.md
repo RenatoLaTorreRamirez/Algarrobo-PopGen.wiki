@@ -43,7 +43,7 @@ gzip *.beagle
 ```
 threads=30
 
-pcangsd -b ${output_prefix}_LDpruned.beagle.gz -t $threads -o ${output_prefix}_LDpruned
+pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threads --out ${output_prefix}_LDpruned
 ```
 ![2024-09-10_PCA_Variance](https://github.com/user-attachments/assets/a2d69ee4-6307-4825-a66e-839294cf84c2)
 Plot in R using first three axes.
