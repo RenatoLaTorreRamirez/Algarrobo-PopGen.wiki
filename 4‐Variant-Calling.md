@@ -1,0 +1,59 @@
+## Variant calling
+### Chloroplast genomes
+#### Get a g.vcf file for each sample
+´´´
+reference_cp="/path/to/genome"
+bamcp_list="/path/to/list"
+
+mkdir -p gvcf
+while read sampleBam; do
+  outputfile=$(basename $sampleBam)
+  gatk HaplotypeCaller -R $reference_cp \
+   --min-base-quality-score 20 --minimum-mapping-quality 30 \
+   --stand-call-conf 30 -ERC GCVF -ploidy 1 \
+   -I $sampleBam -O gvcf
+   -O gvcf/${outputfile%bam}out.g.vcf
+done < $bamcp_list
+´´´
+#### Generate a GenomicsDB
+´´´
+ls gvcf/*.g.vcf > NPalCP_gvcf_input.list
+gatk GenomicsDBImport -V NPalCP_gvcf_input.list \
+ --genomicsdb-workspace-path NPalCP_GATK_genomicsDB \
+ --intervals NC_084206.1
+´´´
+#### Do a joined SNP call
+´´´
+output_vcf=""
+gatk GenotypeGVCFs -R $reference_cp \
+ -V gendb://NPalCP_GATK_genomicsDB \
+ -stand-call-conf 30 \
+ -O $output_vcf
+gatk SelectVariants -V $output_vcf \
+ -select-type SNP \
+ -O ${output_vcf%vcf}snps.vcf.gz
+´´´
+#### Filter variants
+´´´
+gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf
+ -filter "QD < 2.0" --filter-name "QD2"
+ -filter "QUAL < 30.0" --filter-name "QUAL30"
+ -filter "SOR > 3.0" --filter-name "SOR3"
+ -filter "FS > 60.0" --filter-name "FS60"
+ -filter "MQ < 40.0" --filter-name "MQ40"
+ -filter "MQRankSum < -12.5" --filter-name "MQRankSum-12.5"
+ -filter "ReadPosRankSum < -8.0" --filter-name "ReadPosRankSum-8"
+ -O ${output_vcf%vcf}snps_filtered.vcf.gz
+vcftools --gzvcf ${output_vcf%vcf}snps_filtered.vcf.gz --remove-filtered-all --recode --out ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
+tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
+´´´
+#### Index resulting vcf
+
+
+## Software
+*Gatk:* v4.3.0.0  
+*HTSJDK:* 3.0.1  
+*Picard:* 2.27.5  
+*bcftools:* 1.21  
+*VCFtools:* 0.1.17
+*tabix:* 1.21
