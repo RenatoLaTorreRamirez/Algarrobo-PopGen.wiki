@@ -98,6 +98,6 @@ cat fasta_files/*_renamed.fasta \
 **HTSJDK:** 3.0.1  
 **Picard:** 2.27.5  
 **bcftools:** 1.21  
-**VCFtools:** 0.1.17
-**tabix:** 1.21
+**VCFtools:** 0.1.17  
+**tabix:** 1.21  
 **RAxML-NG:** 1.1.0
