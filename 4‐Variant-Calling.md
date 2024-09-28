@@ -100,3 +100,4 @@ cat fasta_files/*_renamed.fasta \
 **bcftools:** 1.21  
 **VCFtools:** 0.1.17
 **tabix:** 1.21
+**RAxML-NG:** 1.1.0
