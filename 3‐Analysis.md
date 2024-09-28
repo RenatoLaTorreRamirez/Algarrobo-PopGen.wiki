@@ -55,8 +55,8 @@ Plot in R using first three axes.
 <img alt="2024-09-10_PCA_map" src="https://github.com/user-attachments/assets/23e9cbd7-a142-414a-9d97-70c59726e481">
 
 ## Site Frequency Spectrum
-### SNP filtering for SFS
-**Number of sites remaining:** 10,325,134
+### Angsd run for SFS
+**Number of sites:** 10,325,134
 #### Callable Loci
 ```
 gzip -d ${output_prefix}.beagle.gz
