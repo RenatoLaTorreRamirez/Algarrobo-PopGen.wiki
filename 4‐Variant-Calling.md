@@ -56,11 +56,19 @@ vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only.recode.vcf \
  --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30
 tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf
 ```
-#### Identify missing individuals
+#### Remove individuals with missing data (50%)
+Number of sites= 2,194
 ```
+nsites=2194
+let miss_thresh=nsites/2
+
 vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf \
  --missing-indv \
- --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30
+ --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode
+miss=$(cat ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.imiss | awk -v T=$miss_thresh '$4 > T' | cut -f1 | sed '1d' | sed 's/^/--remove-indv /' | tr '\n' ' ' | sed '$s/ $/\n/')
+vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf \
+ $miss --recode \
+ --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss
 ```
 
 ## Software
