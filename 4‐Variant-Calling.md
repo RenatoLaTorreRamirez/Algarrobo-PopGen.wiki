@@ -1,7 +1,7 @@
 ## Variant calling
 ### Chloroplast genomes
 #### Get a g.vcf file for each sample
-´´´
+```
 reference_cp="/path/to/genome"
 bamcp_list="/path/to/list"
 
@@ -14,16 +14,16 @@ while read sampleBam; do
    -I $sampleBam -O gvcf
    -O gvcf/${outputfile%bam}out.g.vcf
 done < $bamcp_list
-´´´
+```
 #### Generate a GenomicsDB
-´´´
+```
 ls gvcf/*.g.vcf > NPalCP_gvcf_input.list
 gatk GenomicsDBImport -V NPalCP_gvcf_input.list \
  --genomicsdb-workspace-path NPalCP_GATK_genomicsDB \
  --intervals NC_084206.1
-´´´
+```
 #### Do a joined SNP call
-´´´
+```
 output_vcf=""
 gatk GenotypeGVCFs -R $reference_cp \
  -V gendb://NPalCP_GATK_genomicsDB \
@@ -32,9 +32,9 @@ gatk GenotypeGVCFs -R $reference_cp \
 gatk SelectVariants -V $output_vcf \
  -select-type SNP \
  -O ${output_vcf%vcf}snps.vcf.gz
-´´´
+```
 #### Filter variants
-´´´
+```
 gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf
  -filter "QD < 2.0" --filter-name "QD2"
  -filter "QUAL < 30.0" --filter-name "QUAL30"
@@ -46,7 +46,7 @@ gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf
  -O ${output_vcf%vcf}snps_filtered.vcf.gz
 vcftools --gzvcf ${output_vcf%vcf}snps_filtered.vcf.gz --remove-filtered-all --recode --out ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
 tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only.vcf.gz
-´´´
+```
 #### Index resulting vcf
 
 
