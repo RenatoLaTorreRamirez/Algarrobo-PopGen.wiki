@@ -17,9 +17,9 @@ zcat angsd_output1.mafs.gz \
 | sed 1d > freq
 ngsRelate -g angsd_output1.glf.gz -n 87 -f freq -O newres
 ```
-Using a cutoff for coefficient of kinship of 0.125, for second-degree relationship, remove one of the samples in closely-related pairs (1 from Pomac dataset).
+Using a cutoff for coefficient of kinship of 0.125, for second-degree relationship, remove one of the samples in closely-related pairs (1 from Pomac dataset). Removed samples not from Pomac (3 samples).
 
-![2024-09-11_NGSrelate](https://github.com/user-attachments/assets/3c68f892-0f16-4ad5-abd8-90cbf5d5614d)
+![2024-09-11_NGSrelate](https://github.com/user-attachments/assets/3b5daa6a-0a82-445d-aed5-b98d0a4b265a)
 
 ## Genotype likelihood and SNP estimation
 ### Callable Loci
