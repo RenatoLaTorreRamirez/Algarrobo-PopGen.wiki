@@ -89,8 +89,10 @@ for fasta in fasta_files/*NpalCP.fasta; do
   | sed 's/*/-/g' > fasta_files/"$sampleID".NpalCP_renamed.fasta
 done
 cat fasta_files/*_renamed.fasta \
-| sed 's/ /_/g' \
-| sed 's/,//' > fasta_files/allsamples.fasta
+| seqkit fx2tab \
+| sed 's/ /\t/g' \
+| cut -f1,3 \
+| seqkit tab2fx > fasta_files/allsamples.fasta
 ```
 
 ## Software
