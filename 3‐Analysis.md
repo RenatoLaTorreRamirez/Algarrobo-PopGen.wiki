@@ -45,14 +45,14 @@ threads=30
 
 pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threads --out ${output_prefix}_LDpruned
 ```
-<img alt="2024-09-10_PCAVariance" src="https://github.com/user-attachments/assets/793d0c7c-acc0-420a-a06a-907e68db5189">
 
+<img alt="2024-09-27_PCAVariance" src="https://github.com/user-attachments/assets/375ef3b7-2aef-4b7f-a65f-1eeaf1f0d0d3">
 
 Plot in R using first three axes.
 
-<alt="2024-09-27_PCA123" src="https://github.com/user-attachments/assets/5f20af77-667f-40d0-a04c-5d14c7a17ab5">
+<img alt="2024-09-27_PCA123" src="https://github.com/user-attachments/assets/28f53a12-4f77-499e-900c-1d2fc2048766">
 
-<alt="2024-09-10_PCA_map" src="https://github.com/user-attachments/assets/464ce4e8-f392-4f43-82d7-b5c252981f8b">
+<img alt="2024-09-10_PCA_map" src="https://github.com/user-attachments/assets/23e9cbd7-a142-414a-9d97-70c59726e481">
 
 ## Site Frequency Spectrum
 ### SNP filtering for SFS
