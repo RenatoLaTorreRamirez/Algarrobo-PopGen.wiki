@@ -54,7 +54,6 @@ vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only.recode.vcf \
  --minDP 4 --minGQ 30 \
  --recode --recode-INFO-all \
  --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30
-tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf
 ```
 #### Remove individuals with missing data (50%)
 Number of sites= 2,194
@@ -69,6 +68,29 @@ miss=$(cat ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.imiss 
 vcftools --gzvcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.vcf \
  $miss --recode \
  --out ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss
+bgzip ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss.recode.vcf
+tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss.recode.vcf.gz
+```
+#### Generate fasta files
+```
+cut -f1 ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.imiss \
+| sed '1d' > sample_list.txt
+mkdir fasta_files
+while read sample; do
+  bcftools consensus -f $reference_cp \
+   -s $sample -M "N" \
+   ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss.recode.vcf.gz \
+   -o fasta_files/${sample}.NpalCP.fasta
+done < sample_list.txt
+for fasta in fasta_files/*NpalCP.fasta; do
+  sampleID=$(basename $fasta .NpalCP.fasta)
+  echo $sampleID
+  sed "s/>NC_084206.1/>$sampleID/g" $fasta \
+  | sed 's/*/-/g' > fasta_files/"$sampleID".NpalCP_renamed.fasta
+done
+cat fasta_files/*_renamed.fasta \
+| sed 's/ /_/g' \
+| sed 's/,//' > fasta_files/allsamples.fasta
 ```
 
 ## Software
