@@ -11,7 +11,7 @@ while read sampleBam; do
   gatk HaplotypeCaller -R $reference_cp \
    --min-base-quality-score 20 --minimum-mapping-quality 30 \
    --stand-call-conf 30 -ERC GCVF -ploidy 1 \
-   -I $sampleBam -O gvcf
+   -I $sampleBam \
    -O gvcf/${outputfile%bam}out.g.vcf
 done < $bamcp_list
 ```
@@ -95,6 +95,23 @@ cat fasta_files/*_renamed.fasta \
 | seqkit tab2fx > fasta_files/allsamples.fasta
 ```
 
+### Nuclear genomes
+#### Get a g.vcf file for each sample
+```
+reference_genome="/path/to/genome"
+bam_list="/path/to/list"
+
+mkdir -p gvcf
+while read sampleBam; do
+  outputfile=$(basename $sampleBam)
+  gatk HaplotypeCaller -R $reference_genome \
+   --min-base-quality-score 20 --minimum-mapping-quality 30 \
+   --stand-call-conf 30 -ERC GCVF -ploidy 2 \
+   -I $sampleBam \
+   -O gvcf/${outputfile%bam}nucl.g.vcf \
+   --intervals $region
+done < $bamcp_list
+```
 ## Software
 **Gatk:** v4.3.0.0  
 **HTSJDK:** 3.0.1  
