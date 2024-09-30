@@ -102,3 +102,20 @@ thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -win 100000 -step 10
 
 Compare these results with the genome of N. pallida
 ![Figure 2](https://github.com/user-attachments/assets/0070d6f8-c584-4cf9-8170-39553fb81d4e)
+
+## Heterozygosity
+### Individual angsd runs
+```
+mkdir -p Heterozygosity
+while read sample; do
+  angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
+   -doPost 1 -doCounts 1 -nThreads $threads -P 30 \
+   -SNP_pval 1e-6 -doGeno 20 -doMaf 3 \
+   -minMapQ 30 -minQ 20 -doBcf 1 \
+   -geno_minDepth 2 -setminDepthInd 2 \
+   -remove_bads 1 -uniqueOnly 1 -postCutoff 0.95 \
+   -baq 1 -C 50 \
+   -ref $genome_path -anc $genome_path -i $bam_path/${sample}.bam
+   -rf chrs.txt -sites filter_file.txt -out Heterozygosity/${output_prefix}_${sample}_SFS
+done; < Sample_list.txt
+```
