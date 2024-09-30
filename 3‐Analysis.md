@@ -71,7 +71,7 @@ angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
 ```
 realSFS ${output_prefix}_SFS.saf.idx -P $threads -fold 1 -seed 1 > ${output_prefix}_SFS.sfs
 ```
-![2024-09-09_Filters2_SFS](https://github.com/user-attachments/assets/a4d3782b-538f-43a1-b8f4-d986a724ca6b)
+![2024-09-25_SFS](https://github.com/user-attachments/assets/c31b1a40-e87f-4932-a9d1-3ae71b5a55fe)
 
 ### Genome-wide and windowed statistics
 ```
