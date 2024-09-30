@@ -56,34 +56,40 @@ Plot in R using first three axes.
 
 ## Site Frequency Spectrum
 ### Angsd run for SFS
-**Number of sites:** 10,325,134
 ```
-cut -f1 ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.beagle \
-| sed 's/scf_/scf/' \
-| sed 's/_/\t/' \
-| sed 's/scf/scf_/' > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites
-angsd sites index ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites
-realSFS ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sites -P $threads -fold 1 -seed 1 > ${output_prefix}_Callable_RepeatFilt_HWE_pkEM.sfs
+angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
+ -doPlink 2 -doPost 1 -doCounts 1 -nThreads $threads \
+ -P 30 -SNP_pval 1e-6 -doGeno 20 -doMaf 3 \
+ -minMapQ 30 -minQ 20 -doBcf 1 -geno_minDepth 2 \
+ -setMinDepthInd 2 -minInd 42 -remove_bads 1 \
+ -uniqueOnly 1 -postCutoff 0.95 -baq 1 -C 50 \
+ -ref $genome_path -anc $genome_path -b $bam_path \
+ -rf chrs.txt -sites filter_file.txt \
+ -out ${output_prefix}_SFS
+```
+**Number of sites:** 3,330,572
+```
+realSFS ${output_prefix}_SFS.saf.idx -P $threads -fold 1 -seed 1 > ${output_prefix}_SFS.sfs
 ```
 ![2024-09-09_Filters2_SFS](https://github.com/user-attachments/assets/a4d3782b-538f-43a1-b8f4-d986a724ca6b)
 
 ### Genome-wide and windowed statistics
 ```
-realSFS saf2theta ${output_prefix}.saf.idx -sites ${output_prefix}_Callable_RepeatFilt.sites -outname ${output_prefix}_Callable_RepeatFilt_saf2theta -sfs ${output_prefix}_Callable_RepeatFilt.sfs -fold 1 -P $threads -seed 1
+realSFS saf2theta ${output_prefix}_SFS.saf.idx -outname ${output_prefix}_SFS_saf2theta -sfs ${output_prefix}_SFS.sfs -fold 1 -P $threads -seed 1
 ```
 #### Statistics by site (no use for this yet)
 ```
-thetaStat print ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx > ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.print
+thetaStat print ${output_prefix}_SFS_saf2theta.thetas.idx > ${output_prefix}_SFS_saf2theta.thetas.print
 ```
 #### Statistics by segments
 ```
-thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx
+thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.chrs
 ```
 ![2024-09-10_SFS_statistics_Segment](https://github.com/user-attachments/assets/5990fd60-32c2-4de2-bcfc-1cca7c424f8c)
 
 #### Statistics by windows within segments
 ```
-thetaStat do_stat ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx -win 100000 -step 10000 -outnames ${output_prefix}_Callable_RepeatFilt_saf2theta.thetas.idx.w100k_s10k # Statistics by window
+thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -win 100000 -step 10000 -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.w100k_s10k # Statistics by window
 ```
 ![2024-09-10_SFS_statistics_Windows](https://github.com/user-attachments/assets/e9d41ecc-47e5-42e5-b812-4324679b54d4)
 
