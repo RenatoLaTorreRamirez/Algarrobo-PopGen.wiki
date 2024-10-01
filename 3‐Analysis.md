@@ -119,19 +119,16 @@ Compare these results with the genome of N. pallida
 mkdir -p Heterozygosity
 while read sample; do
   angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
-   -doPost 1 -doCounts 1 -nThreads $threads -P 30 \
-   -SNP_pval 1e-6 -doGeno 20 -doMaf 3 \
-   -minMapQ 30 -minQ 20 -doBcf 1 \
-   -geno_minDepth 2 -setminDepthInd 2 \
-   -remove_bads 1 -uniqueOnly 1 -postCutoff 0.95 \
-   -baq 1 -C 50 \
-   -ref $genome_path -anc $genome_path -i $bam_path/${sample}.bam
+   -doCounts 1 -nThreads $threads -P 30 \
+   -minMapQ 30 -minQ 20 -setminDepthInd 2 \
+   -remove_bads 1 -uniqueOnly 1 -baq 1 -C 50 \
+   -ref $genome_path -anc $genome_path -i $bam_path/${sample}.bam \
    -rf chrs.txt -sites filter_file.txt -out Heterozygosity/${output_prefix}_${sample}_SFS
 done; < Sample_list.txt
 ```
 
 ```
 for i in Heterozygosity/*.saf.idx; do
-  echo realSFS $i > Heterozygosity/$(basename $i .saf.idx).est.ml
+  echo realSFS $i -fold 1 > Heterozygosity/$(basename $i .saf.idx).est.ml
 done
 ```
