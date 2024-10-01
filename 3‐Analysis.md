@@ -119,3 +119,9 @@ while read sample; do
    -rf chrs.txt -sites filter_file.txt -out Heterozygosity/${output_prefix}_${sample}_SFS
 done; < Sample_list.txt
 ```
+
+```
+for i in Heterozygosity/*.saf.idx; do
+  echo realSFS $i > Heterozygosity/$(basename $i .saf.idx).est.ml
+done
+```
