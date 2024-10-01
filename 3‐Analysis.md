@@ -66,6 +66,16 @@ angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
  -ref $genome_path -anc $genome_path -b $bam_path \
  -rf chrs.txt -sites filter_file.txt \
  -out ${output_prefix}_SFS
+
+#NEW ONE
+angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
+ -doCounts 1 -nThreads $threads -P 30 \
+ -minMapQ 30 -minQ 20 \
+ -setMinDepthInd 2 -minInd 42 -remove_bads 1 \
+ -uniqueOnly 1 -baq 1 -C 50 \
+ -ref $genome_path -anc $genome_path -b $bam_path \
+ -rf chrs.txt -sites filter_file.txt \
+ -out ${output_prefix}_SFS
 ```
 **Number of sites:** 3,330,572
 ```
