@@ -43,7 +43,8 @@ gzip *.beagle
 ```
 threads=30
 
-pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threads --out ${output_prefix}_LDpruned
+pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threads --out ${output_prefix}_LDpruned_0.01
+paste Sample_list.txt ${output_prefix}_LDpruned_0.01.cov > ${output_prefix}_LDpruned_0.01.names.cov
 ```
 
 <img alt="2024-09-27_PCAVariance" src="https://github.com/user-attachments/assets/375ef3b7-2aef-4b7f-a65f-1eeaf1f0d0d3">
