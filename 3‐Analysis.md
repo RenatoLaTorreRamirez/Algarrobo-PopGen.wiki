@@ -47,11 +47,14 @@ pcangsd --maf 0.01 --beagle ${output_prefix}_LDpruned.beagle.gz --threads $threa
 paste Sample_list.txt ${output_prefix}_LDpruned_0.01.cov > ${output_prefix}_LDpruned_0.01.names.cov
 ```
 
-<img alt="2024-09-27_PCAVariance" src="https://github.com/user-attachments/assets/375ef3b7-2aef-4b7f-a65f-1eeaf1f0d0d3">
+<img alt="2024-09-27_PCAVariance" src="https://github.com/user-attachments/assets/e7159853-690a-44c4-9776-20ceae98406c">
+
+
+![2024-10-03_PCA123](https://github.com/user-attachments/assets/6862f33f-a74b-4dc3-89c4-c1f4e270a6b0)
 
 Plot in R using first three axes.
 
-<img alt="2024-09-27_PCA123" src="https://github.com/user-attachments/assets/28f53a12-4f77-499e-900c-1d2fc2048766">
+![2024-10-03_PCA123](https://github.com/user-attachments/assets/2f00b864-5a72-40ea-958f-54b7466e016f)
 
 <img alt="2024-09-10_PCA_map" src="https://github.com/user-attachments/assets/23e9cbd7-a142-414a-9d97-70c59726e481">
 
