@@ -100,6 +100,9 @@ cat fasta_files/*_renamed.fasta \
 ```
 ![2024-10-03_TreeUnrooted_circle](https://github.com/user-attachments/assets/930bd62e-1778-4e75-9f0a-560ac393287c)
 
+#### Geographical distribution
+![2024-10-03_MapSamplesProgress](https://github.com/user-attachments/assets/c36c030b-edcc-4582-aa87-645ee39ec311)
+
 ### Nuclear genomes
 #### Get a g.vcf file for each sample
 ```
