@@ -94,6 +94,11 @@ cat fasta_files/*_renamed.fasta \
 | cut -f1,3 \
 | seqkit tab2fx > fasta_files/allsamples.fasta
 ```
+#### Build a ML phylogenetic tree
+```
+/data/vanessa/programs/RAxML/raxml-ng --model GTR+G --all --tree rand{20},pars{20} --bs-trees 100 --msa fasta_files/allsamples.fasta --threads $threads --prefix fasta_files/allsamples.fasta
+```
+![2024-10-03_TreeUnrooted_circle](https://github.com/user-attachments/assets/930bd62e-1778-4e75-9f0a-560ac393287c)
 
 ### Nuclear genomes
 #### Get a g.vcf file for each sample
