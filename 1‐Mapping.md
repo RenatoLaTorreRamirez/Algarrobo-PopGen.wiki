@@ -1,3 +1,6 @@
+## Samples
+![2024-10-03_MapSamples](https://github.com/user-attachments/assets/34efcd96-ac04-4e08-8bcf-67f93c14a8bf)
+
 ## Read preprocess and mapping
 ### Create yaml configuration file
 Paleomix needs a yaml file with the options and the names/paths of each sample at the bottom. Since the last part can be difficult to input manually, prepare a text file with the paths (paths.txt) and other with the names (names.txt).  
