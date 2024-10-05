@@ -62,17 +62,6 @@ Plot in R using first three axes.
 ### Angsd run for SFS
 ```
 angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
- -doPlink 2 -doPost 1 -doCounts 1 -nThreads $threads \
- -P 30 -SNP_pval 1e-6 -doGeno 20 -doMaf 3 \
- -minMapQ 30 -minQ 20 -doBcf 1 -geno_minDepth 2 \
- -setMinDepthInd 2 -minInd 42 -remove_bads 1 \
- -uniqueOnly 1 -postCutoff 0.95 -baq 1 -C 50 \
- -ref $genome_path -anc $genome_path -b $bam_path \
- -rf chrs.txt -sites filter_file.txt \
- -out ${output_prefix}_SFS
-
-#NEW ONE
-angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
  -doCounts 1 -nThreads $threads -P 30 \
  -minMapQ 30 -minQ 20 \
  -setMinDepthInd 2 -minInd 42 -remove_bads 1 \
@@ -81,11 +70,11 @@ angsd -GL 2 -doMajorMinor 1 -doGlf 2 -doSaf 1 \
  -rf chrs.txt -sites filter_file.txt \
  -out ${output_prefix}_SFS
 ```
-**Number of sites:** 3,330,572
+**Number of sites:** 185,950,436
 ```
 realSFS ${output_prefix}_SFS.saf.idx -P $threads -fold 1 -seed 1 > ${output_prefix}_SFS.sfs
 ```
-![2024-09-25_SFS](https://github.com/user-attachments/assets/c31b1a40-e87f-4932-a9d1-3ae71b5a55fe)
+![2024-10-03_SFS](https://github.com/user-attachments/assets/eac8a8a6-2650-46c5-8e93-ef7966c7ac66)
 
 ### Genome-wide and windowed statistics
 ```
@@ -99,20 +88,20 @@ thetaStat print ${output_prefix}_SFS_saf2theta.thetas.idx > ${output_prefix}_SFS
 ```
 thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.chrs
 ```
-![2024-09-10_SFS_statistics_Segment](https://github.com/user-attachments/assets/5990fd60-32c2-4de2-bcfc-1cca7c424f8c)
+![2024-10-03_SFS_Chrs_Statistics](https://github.com/user-attachments/assets/c04072c8-4b60-4555-b153-e106e6a1b44f)
 
 #### Statistics by windows within segments
 ```
 thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -win 100000 -step 10000 -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.w100k_s10k # Statistics by window
 ```
-![2024-09-10_SFS_statistics_Windows](https://github.com/user-attachments/assets/e9d41ecc-47e5-42e5-b812-4324679b54d4)
+![2024-10-03_SFS_Chrs_Win](https://github.com/user-attachments/assets/080e5f0b-9b76-4eff-aee0-850b4e55873b)
 
-![2024-09-10_SFS_statistics_WindowsChr1-2](https://github.com/user-attachments/assets/70703838-b71b-4e96-b882-90798d5a1be1)
-![2024-09-10_SFS_statistics_WindowsChr3-4](https://github.com/user-attachments/assets/437d84e0-4d6c-40a9-be4b-31f3bf8b2712)
-![2024-09-10_SFS_statistics_WindowsChr5-6](https://github.com/user-attachments/assets/5b4d49c5-9794-4dd2-8390-d5beea24f537)
-![2024-09-10_SFS_statistics_WindowsChr7-8](https://github.com/user-attachments/assets/b61a96b8-68bb-451d-9c30-b25f99080333)
-![2024-09-10_SFS_statistics_WindowsChr9-11](https://github.com/user-attachments/assets/fd68db9c-2467-4f88-b15a-3b0b6d7d5bd7)
-![2024-09-10_SFS_statistics_WindowsChr12-14](https://github.com/user-attachments/assets/51516ace-24eb-4bfe-ae02-d6260bdedae4)
+![2024-10-03_SFS_Chrs_12](https://github.com/user-attachments/assets/bcd239e7-fc9a-461a-82a4-eb4f7c45766a)
+![2024-10-03_SFS_Chrs_34](https://github.com/user-attachments/assets/6977c39f-7c2a-465b-96f6-18d612c367e1)
+![2024-10-03_SFS_Chrs_56](https://github.com/user-attachments/assets/2edb0691-ff9b-4742-a2f6-478a34034e8a)
+![2024-10-03_SFS_Chrs_78](https://github.com/user-attachments/assets/ef710ccf-0eff-4c9a-8211-5f73e2b5fba4)
+![2024-10-03_SFS_Chrs_91011](https://github.com/user-attachments/assets/52e0f63e-daac-4e1a-9dec-4fc12caefdef)
+![2024-10-03_SFS_Chrs_121314](https://github.com/user-attachments/assets/ce101cd1-35da-46aa-ac23-b52fedfa66ed)
 
 Compare these results with the genome of N. pallida
 ![Figure 2](https://github.com/user-attachments/assets/0070d6f8-c584-4cf9-8170-39553fb81d4e)
@@ -129,10 +118,10 @@ while read sample; do
    -ref $genome_path -anc $genome_path -i $bam_path/${sample}.bam \
    -rf chrs.txt -sites filter_file.txt -out Heterozygosity/${output_prefix}_${sample}_SFS
 done; < Sample_list.txt
-```
 
-```
 for i in Heterozygosity/*.saf.idx; do
   echo realSFS $i -fold 1 > Heterozygosity/$(basename $i .saf.idx).est.ml
 done
 ```
+![2024-10-03_SFS_Het](https://github.com/user-attachments/assets/6beb0405-0a50-4152-a72d-89228c0d2224)
+
