@@ -88,20 +88,21 @@ thetaStat print ${output_prefix}_SFS_saf2theta.thetas.idx > ${output_prefix}_SFS
 ```
 thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.chrs
 ```
-![2024-10-03_SFS_Chrs_Statistics](https://github.com/user-attachments/assets/c04072c8-4b60-4555-b153-e106e6a1b44f)
+![2024-10-03_SFS_Chrs_statistics](https://github.com/user-attachments/assets/40c7bbb0-e4f0-43b3-88c8-8f8f67301b2d)
+
 
 #### Statistics by windows within segments
 ```
 thetaStat do_stat ${output_prefix}_SFS_saf2theta.thetas.idx -win 100000 -step 10000 -outnames ${output_prefix}_SFS_saf2theta.thetas.idx.w100k_s10k # Statistics by window
 ```
-![2024-10-03_SFS_Chrs_Win](https://github.com/user-attachments/assets/080e5f0b-9b76-4eff-aee0-850b4e55873b)
+![2024-10-03_SFS_Chrs_win](https://github.com/user-attachments/assets/59b48617-5a3d-48d6-86d4-61c8597a1197)
 
-![2024-10-03_SFS_Chrs_12](https://github.com/user-attachments/assets/bcd239e7-fc9a-461a-82a4-eb4f7c45766a)
-![2024-10-03_SFS_Chrs_34](https://github.com/user-attachments/assets/6977c39f-7c2a-465b-96f6-18d612c367e1)
-![2024-10-03_SFS_Chrs_56](https://github.com/user-attachments/assets/2edb0691-ff9b-4742-a2f6-478a34034e8a)
-![2024-10-03_SFS_Chrs_78](https://github.com/user-attachments/assets/ef710ccf-0eff-4c9a-8211-5f73e2b5fba4)
-![2024-10-03_SFS_Chrs_91011](https://github.com/user-attachments/assets/52e0f63e-daac-4e1a-9dec-4fc12caefdef)
-![2024-10-03_SFS_Chrs_121314](https://github.com/user-attachments/assets/ce101cd1-35da-46aa-ac23-b52fedfa66ed)
+![2024-10-03_SFS_Chrs_12](https://github.com/user-attachments/assets/68987906-845e-4d9b-8794-e1b7b9019736)
+![2024-10-03_SFS_Chrs_34](https://github.com/user-attachments/assets/fc290978-153c-4e34-8249-5c490fe2cb78)
+![2024-10-03_SFS_Chrs_56](https://github.com/user-attachments/assets/f4c29fca-a1f4-4aca-b87a-8977dd8bacda)
+![2024-10-03_SFS_Chrs_78](https://github.com/user-attachments/assets/9a37358f-03a7-4ee2-88ea-2e331eeec5f0)
+![2024-10-03_SFS_Chrs_91011](https://github.com/user-attachments/assets/86c79bf9-10dc-44b2-9988-f8749d7aecba)
+![2024-10-03_SFS_Chrs_121314](https://github.com/user-attachments/assets/f3e7c70b-f283-4dd3-a0b7-bf6749c03ef9)
 
 Compare these results with the genome of N. pallida
 ![Figure 2](https://github.com/user-attachments/assets/0070d6f8-c584-4cf9-8170-39553fb81d4e)
