@@ -35,15 +35,16 @@ Calculate the average sequencing depth.
 samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
 | awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
 ```
-Average X=11.725  
-Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24).
+Average X=10.5497  
+Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 21). Use a single sample bam file, preferably closest to average.
 ```
 mindepth=""
 maxdepth=""
 reference="/path/to/reference"
+sample_file="/path/to/sample"
 
-java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_merged_sorted.summary -format BED -I ${output_prefix}_merged_sorted.bam -o ${output_prefix}_merged_sorted.bed
-grep -Pv "\tCALLABLE" ${output_prefix}_merged_sorted.bed \
+java -jar /data/vanessa/jar_root/GenomeAnalysisTK.jar -T CallableLoci -mmq 30 -mbq 20 -minDepth $mindepth -maxDepth $maxdepth -R $reference -summary ${output_prefix}_callableloci.summary -format BED -I $sample_file -o ${output_prefix}_callableloci.bed
+grep -Pv "\tCALLABLE" ${output_prefix}_callableloci.bed \
 | grep -v "scf" > ${output_prefix}_nocallable_Chrs.bed
 ```
 ### Select sites for angsd run (remove repeats)
