@@ -35,8 +35,8 @@ Calculate the average sequencing depth.
 samtools depth -q 20 -Q 30 ${output_prefix}_merged_sorted.bam \
 | awk '{sum+=$3} END { print "Average = ",sum/403920388/83}' > ${output_prefix}_merged_sorted.cov &
 ```
-Average X=10.5497  
-Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 21). Use a single sample bam file, preferably closest to average.
+Average X=11.725  
+Determine min and max depth for CallableLoci based on the average (min = X/4 ~ 3, max = 2X ~ 24). Use a single sample bam file, preferably closest to average (in this case Alg10).
 ```
 mindepth=""
 maxdepth=""
