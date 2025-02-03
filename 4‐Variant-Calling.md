@@ -35,7 +35,7 @@ gatk SelectVariants -V $output_vcf \
 ```
 #### Filter variants
 ```
-gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf \
+gatk VariantFiltration -V ${output_vcf%vcf}snps.vcf.gz \
  -filter "QD < 2.0" --filter-name "QD2" \
  -filter "QUAL < 30.0" --filter-name "QUAL30" \
  -filter "SOR > 3.0" --filter-name "SOR3" \
