@@ -90,7 +90,7 @@ for fasta in fasta_files/*NpalCP.fasta; do
 done
 cat fasta_files/*_renamed.fasta \
 | seqkit fx2tab \
-| sed 's/ /\t/g' \
+| sed 's/ /\t/' \
 | cut -f1,3 \
 | seqkit tab2fx > fasta_files/allsamples.fasta
 ```
