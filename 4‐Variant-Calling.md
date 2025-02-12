@@ -73,7 +73,7 @@ tabix -p vcf ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30_nomiss.reco
 ```
 #### Generate fasta files
 ```
-cut -f1 ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.imiss \
+cat ${output_vcf%vcf}snps_filtered_PASS_only_minDP4_minGQ30.recode.imiss \
 | awk -v T=$miss_thresh '$4 <= T' | cut -f1 > sample_list.txt
 mkdir fasta_files
 while read sample; do
